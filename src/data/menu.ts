@@ -75,7 +75,7 @@ export const MENU: MenuCategory[] = [
           ru: 'Плов из узгенского риса с мясом.',
           ky: 'Өзгөн күрүчүнөн жасалган эттүү аш.',
         },
-        price: null,
+        price: 2800,
         photos: p('ozgon', 900, 1200),
       },
       {
