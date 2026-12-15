@@ -7,7 +7,7 @@ import { IconZoom } from './ui/Icons'
 import { EASE, SectionHead } from './ui/Reveal'
 
 type Filter = 'all' | GalleryTag
-const FILTERS: Filter[] = ['all', 'interior', 'exterior', 'dishes', 'drinks', 'details']
+const FILTERS: Filter[] = ['all', 'interior', 'cabins', 'dishes', 'exterior', 'drinks', 'details']
 
 function Tile({ p, i, onOpen }: { p: GalleryPhoto; i: number; onOpen: () => void }) {
   const { t, lang } = useLang()

@@ -25,17 +25,27 @@ const dish = (id: string, w: number, h: number, caption: L10n): GalleryPhoto => 
   caption,
 })
 
+type Span = GalleryPhoto['span']
+
+const cabinData: { w: number; h: number; caption: L10n; span?: Span }[] = [
+  { w: 1400, h: 1867, caption: { ru: 'Кабина с низким столом и курпачами', ky: 'Жапыз стол жана көрпөчөлөр менен кабина' }, span: 'tall' },
+  { w: 1280, h: 720, caption: { ru: 'Уютная кабина', ky: 'Жайлуу кабина' }, span: 'wide' },
+  { w: 1080, h: 608, caption: { ru: 'Кабина с национальными коврами', ky: 'Улуттук килемдер менен кабина' }, span: 'wide' },
+  { w: 1280, h: 720, caption: { ru: 'Кабина с большим круглым столом', ky: 'Чоң тегерек столу бар кабина' }, span: 'wide' },
+]
+
 const cabin = (n: number): GalleryPhoto => ({
   id: `cabin-${n}`,
   src: img(`cabins/${n}.webp`),
-  thumb: img(`cabins/${n}.webp`),
-  w: 189,
-  h: 219,
+  thumb: img(`cabins/${n}-sm.webp`),
+  w: cabinData[n - 1].w,
+  h: cabinData[n - 1].h,
   tag: 'cabins',
-  caption: { ru: 'Кабина для компании', ky: 'Достор үчүн кабина' },
+  caption: cabinData[n - 1].caption,
+  span: cabinData[n - 1].span,
 })
 
-const detail = (id: string, w: number, h: number, caption: L10n, span?: GalleryPhoto['span']): GalleryPhoto => ({
+const detail = (id: string, w: number, h: number, caption: L10n, span?: Span): GalleryPhoto => ({
   id: `detail-${id}`,
   src: img(`detail-${id}.webp`),
   thumb: img(`detail-${id}.webp`),
@@ -46,7 +56,7 @@ const detail = (id: string, w: number, h: number, caption: L10n, span?: GalleryP
   span,
 })
 
-/** Только оригинальные фото заказчика и их кадрирование. Мелкие фото кабин показаны в блоке «О нас». */
+/** Только оригинальные фото заказчика и их кадрирование. */
 export const GALLERY: GalleryPhoto[] = [
   {
     id: 'interior-2',
@@ -58,7 +68,7 @@ export const GALLERY: GalleryPhoto[] = [
     caption: { ru: 'Зал с резными панелями и павлинами', ky: 'Павлиндер түшүрүлгөн оймо панелдүү зал' },
     span: 'big',
   },
-  dish('ash', 711, 390, { ru: 'Плов', ky: 'Аш' }),
+  dish('tashkent', 590, 790, { ru: 'Ташкентский плов', ky: 'Ташкент ашы' }),
   detail('lamp', 580, 360, { ru: 'Абажур с кисточками', ky: 'Чачыктуу абажур' }),
   {
     id: 'exterior',
@@ -70,8 +80,15 @@ export const GALLERY: GalleryPhoto[] = [
     caption: { ru: 'Фасад чайханы вечером', ky: 'Чайхананын кечки көрүнүшү' },
     span: 'wide',
   },
+  cabin(1),
+  { ...dish('kuurdak', 900, 1200, { ru: 'Куурдак', ky: 'Куурдак' }), span: 'tall' },
+  dish('dollar', 900, 1200, { ru: 'Салат «Доллар»', ky: '«Доллар» салаты' }),
+  dish('mastava', 664, 1000, { ru: 'Мастава', ky: 'Мастава' }),
+  cabin(2),
   detail('peacock', 320, 660, { ru: 'Резная панель с павлином', ky: 'Павлин түшүрүлгөн оймо панель' }, 'tall'),
-  dish('shashlik', 400, 278, { ru: 'Шашлыки', ky: 'Шашлыктар' }),
+  { ...dish('nan-basty', 900, 506, { ru: 'Нан басты', ky: 'Нан басты' }), span: 'wide' },
+  dish('ozgon', 900, 1200, { ru: 'Узгенский плов', ky: 'Өзгөн ашы' }),
+  dish('shorpo', 900, 1029, { ru: 'Шорпо', ky: 'Шорпо' }),
   {
     id: 'interior-1',
     src: img('interior-1.webp'),
@@ -82,9 +99,9 @@ export const GALLERY: GalleryPhoto[] = [
     caption: { ru: 'Абажуры с узором икат', ky: 'Икат оюу-чиймелүү абажурлар' },
     span: 'tall',
   },
-  dish('tabaka', 336, 278, { ru: 'Табака', ky: 'Табака' }),
+  cabin(3),
   detail('boards', 900, 225, { ru: 'Деревянные доски с всадниками', ky: 'Атчандар түшүрүлгөн жыгач тактайлар' }, 'wide'),
-  dish('trout', 390, 278, { ru: 'Форель', ky: 'Форель' }),
+  dish('chicken-salad', 900, 1200, { ru: 'Куриный салат', ky: 'Тоок салаты' }),
   detail('chess', 425, 190, { ru: 'Шахматная доска', ky: 'Шахмат тактасы' }),
   {
     id: 'shelf',
@@ -96,10 +113,9 @@ export const GALLERY: GalleryPhoto[] = [
     caption: { ru: 'Витрина с напитками и дипломами', ky: 'Суусундуктар жана дипломдор коюлган витрина' },
     span: 'wide',
   },
-  dish('salad', 380, 278, { ru: 'Салаты', ky: 'Салаттар' }),
+  cabin(4),
   detail('sofa', 520, 580, { ru: 'Диван с национальным орнаментом', ky: 'Улуттук оюу-чиймелүү диван' }),
   detail('hats', 340, 210, { ru: 'Предметы в национальном стиле', ky: 'Улуттук стилдеги буюмдар' }),
-  { ...dish('lemonade', 208, 230, { ru: 'Лимонады', ky: 'Лимонаддар' }), tag: 'drinks' },
 ]
 
-export const CABINS = [1, 2, 3, 4, 5, 6].map(cabin)
+export const CABINS = [1, 2, 3, 4].map(cabin)

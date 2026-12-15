@@ -7,6 +7,7 @@ import { useLang } from '../i18n/LangContext'
 import { Lightbox, type LightboxItem } from './Lightbox'
 import { Button, LinkButton } from './ui/Button'
 import { IconArrow, IconWhatsapp, IconZoom } from './ui/Icons'
+import { HornMotif } from './ui/Ornament'
 import { EASE, SectionHead } from './ui/Reveal'
 
 export function useMenuLightbox() {
@@ -35,22 +36,27 @@ export function MenuCard({ item, onZoom, i = 0 }: { item: MenuItem; onZoom: (id:
       exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
       transition={{ duration: 0.7, delay: i * 0.07, ease: EASE }}
     >
-      {photo && (
+      {photo ? (
         <button type="button" className="dish__photo" onClick={() => onZoom(item.id)} aria-label={`${t.menu.zoom}: ${item.name[lang]}`}>
           <img src={photo.src} alt="" loading="lazy" width={photo.w} height={photo.h} />
           <span className="dish__zoom" aria-hidden="true">
             <IconZoom width={18} height={18} />
           </span>
         </button>
+      ) : (
+        <span className="dish__photo dish__photo--empty" aria-hidden="true">
+          <HornMotif width={56} />
+        </span>
       )}
       <div className="dish__body">
         <div className="dish__row">
           <h3 className="dish__name">{item.name[lang]}</h3>
           <span className="dish__leader" aria-hidden="true" />
           <span className={`dish__price ${item.price === null ? 'is-request' : ''}`}>
-            {item.price === null ? t.menu.priceOnRequest : `${item.price} ${t.menu.som}`}
+            {item.price === null ? t.menu.priceOnRequest : `${item.price.toLocaleString('ru-RU')} ${t.menu.som}`}
           </span>
         </div>
+        {item.portion && <span className="dish__portion">{item.portion[lang]}</span>}
         <p className="dish__desc">{item.description[lang]}</p>
       </div>
     </motion.article>

@@ -897,13 +897,13 @@ ul {
 }
 .cabins__strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  max-width: 980px;
+  max-width: 1100px;
   margin-inline: auto;
 }
 .cabins__item {
-  aspect-ratio: 189 / 219;
+  aspect-ratio: 4 / 5;
   border-radius: 120px 120px 8px 8px;
   overflow: hidden;
   position: relative;
@@ -1066,6 +1066,26 @@ ul {
 }
 .dish__photo:focus-visible {
   border-radius: 60px 60px 12px 12px;
+}
+.dish__photo--empty {
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border: 1px solid var(--gold-a15);
+  background: radial-gradient(circle at 50% 40%, rgba(184, 149, 90, 0.12), transparent 70%), var(--espresso);
+}
+.dish__portion {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cream-a70);
+  letter-spacing: 0.03em;
+}
+.dish__price:not(.is-request) {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 .dish__zoom {
   position: absolute;
@@ -1794,7 +1814,8 @@ ul {
     align-items: center;
   }
   .cabins__strip {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
   }
 
   .dish-grid {
