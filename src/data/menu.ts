@@ -65,7 +65,7 @@ export const MENU: MenuCategory[] = [
           ru: 'Плов с мясом, нутом, изюмом и яйцом.',
           ky: 'Эт, нокот, мейиз жана жумуртка кошулган аш.',
         },
-        price: 2000,
+        price: 2900,
         photos: p('tashkent', 590, 790),
       },
       {
@@ -85,7 +85,7 @@ export const MENU: MenuCategory[] = [
           ru: 'Жареное мясо с картофелем и луком.',
           ky: 'Картошка жана пияз менен куурулган эт.',
         },
-        price: null,
+        price: 2000,
         photos: p('kuurdak', 900, 1200),
       },
       {
@@ -95,7 +95,7 @@ export const MENU: MenuCategory[] = [
           ru: 'Мясо с запечёнными лепёшками и луком.',
           ky: 'Бышырылган нан жана пияз менен эт.',
         },
-        price: null,
+        price: 2000,
         photos: p('nan-basty', 900, 506),
       },
     ],
